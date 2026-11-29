@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thread_chunker"
+version = "0.1.1"
+description = "Split long forum threads along the reply tree for per-chunk LLM extraction; merge and de-duplicate results."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+hf = ["tokenizers>=0.15"]
+test = ["pytest>=7.0"]
+
+[tool.setuptools]
+packages = ["thread_chunker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+
+[tool.ruff]
+line-length = 120
